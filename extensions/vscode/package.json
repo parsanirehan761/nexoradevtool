@@ -1,0 +1,99 @@
+{
+  "name": "nexora-ai",
+  "displayName": "NEXORA AI",
+  "description": "Think Beyond Code. Build Beyond Limits. Bring the NEXORA AI workspace into VS Code with context-aware chat, code actions and the NEXORA Context Bridge.",
+  "version": "0.1.0",
+  "publisher": "nexora-ai",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": ["Programming Languages", "Machine Learning", "Other"],
+  "keywords": ["ai", "code review", "debugging", "nexora", "refactor"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "nexora",
+          "title": "NEXORA AI",
+          "icon": "media/nexora.svg"
+        }
+      ]
+    },
+    "views": {
+      "nexora": [
+        {
+          "type": "webview",
+          "id": "nexora.chatView",
+          "name": "AI Assistant",
+          "icon": "media/nexora.svg"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "nexora.openChat", "title": "NEXORA: Open AI Chat", "icon": "$(comment-discussion)" },
+      { "command": "nexora.askAboutSelection", "title": "NEXORA: Ask About Selection" },
+      { "command": "nexora.explain", "title": "NEXORA: Explain Selection", "category": "NEXORA" },
+      { "command": "nexora.fix", "title": "NEXORA: Fix / Debug Selection", "category": "NEXORA" },
+      { "command": "nexora.optimize", "title": "NEXORA: Optimize Selection", "category": "NEXORA" },
+      { "command": "nexora.tests", "title": "NEXORA: Generate Tests", "category": "NEXORA" },
+      { "command": "nexora.docs", "title": "NEXORA: Generate Docs", "category": "NEXORA" },
+      { "command": "nexora.review", "title": "NEXORA: Review File", "category": "NEXORA" },
+      { "command": "nexora.sendToChat", "title": "NEXORA: Send Selection to Chat", "category": "NEXORA" },
+      { "command": "nexora.indexWorkspace", "title": "NEXORA: Index Workspace (Context Bridge)", "category": "NEXORA" },
+      { "command": "nexora.setApiKey", "title": "NEXORA: Set NEXORA Access Key", "category": "NEXORA" },
+      { "command": "nexora.clearApiKey", "title": "NEXORA: Clear NEXORA Access Key", "category": "NEXORA" },
+      { "command": "nexora.setServerUrl", "title": "NEXORA: Set NEXORA Server URL", "category": "NEXORA" },
+      { "command": "nexora.openWebWorkspace", "title": "NEXORA: Open Web Workspace", "category": "NEXORA" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "nexora.explain", "when": "editorHasSelection", "group": "nexora@1" },
+        { "command": "nexora.fix", "when": "editorHasSelection", "group": "nexora@2" },
+        { "command": "nexora.optimize", "when": "editorHasSelection", "group": "nexora@3" },
+        { "command": "nexora.tests", "when": "editorHasSelection", "group": "nexora@4" },
+        { "command": "nexora.docs", "when": "editorHasSelection", "group": "nexora@5" },
+        { "command": "nexora.sendToChat", "when": "editorHasSelection", "group": "nexora@6" }
+      ],
+      "view/title": [
+        { "command": "nexora.openChat", "when": "view == nexora.chatView", "group": "navigation" }
+      ],
+      "commandPalette": [
+        { "command": "nexora.askAboutSelection", "when": "editorHasSelection" }
+      ]
+    },
+    "keybindings": [
+      { "command": "nexora.openChat", "key": "ctrl+alt+n", "mac": "cmd+alt+n" },
+      { "command": "nexora.askAboutSelection", "key": "ctrl+alt+k", "mac": "cmd+alt+k", "when": "editorHasSelection" }
+    ],
+    "configuration": {
+      "title": "NEXORA AI",
+      "properties": {
+        "nexora.serverUrl": {
+          "type": "string",
+          "default": "https://nexora-ai.freecode.page",
+          "description": "Base URL of your deployed NEXORA Worker (no trailing slash)."
+        },
+        "nexora.defaultModel": {
+          "type": "string",
+          "default": "nexora-mini",
+          "enum": ["nexora-mini", "nexora-pro", "nexora-reason"],
+          "description": "Model used for requests sent from VS Code."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.92.0",
+    "typescript": "^5.6.0"
+  }
+}
